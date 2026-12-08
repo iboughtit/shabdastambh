@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHABDastambh News — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b63dc266bad5c6a5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'breaking-red': '#B91C1C',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#858387',
+        'light-secondary': '#B6191A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9352F',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B16',
+        'light-on-tertiary-container': '#88837C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#1A1C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#DADADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F4',
+        'light-surface-container': '#EEEEEF',
+        'light-surface-container-high': '#E8E8E9',
+        'light-surface-container-highest': '#E2E2E3',
+        'light-on-surface': '#1A1C1D',
+        'light-surface-variant': '#E4E1E7',
+        'light-on-surface-variant': '#47464B',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#C8C5CB',
+        'light-inverse-surface': '#2F3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#C8C5CA',
+        'dark-primary': '#C8C5CA',
+        'dark-on-primary': '#303033',
+        'dark-primary-container': '#18181B',
+        'dark-on-primary-container': '#828184',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#A0010D',
+        'dark-on-secondary-container': '#FFA99F',
+        'dark-tertiary': '#CBC6BD',
+        'dark-on-tertiary': '#33302A',
+        'dark-tertiary-container': '#1A1813',
+        'dark-on-tertiary-container': '#85817A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121415',
+        'dark-on-background': '#E2E2E3',
+        'dark-surface': '#121415',
+        'dark-surface-dim': '#121415',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0E0F',
+        'dark-surface-container-low': '#1A1C1D',
+        'dark-surface-container': '#1E2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E2E2E3',
+        'dark-surface-variant': '#47464B',
+        'dark-on-surface-variant': '#C8C5CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#47464B',
+        'dark-inverse-surface': '#E2E2E3',
+        'dark-inverse-on-surface': '#2F3132',
+        'dark-inverse-primary': '#5F5E61',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-headline': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'devanagari-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-meta': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .font-devanagari { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Mobile Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-sm bg-light-secondary flex items-center justify-center text-light-on-secondary font-headline text-headline-sm">
+            श
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface tracking-tight leading-none">
+              SHABD<span class="text-light-secondary">astambh</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+              News
+            </span>
+          </div>
+        </a>
+        <div class="flex items-center gap-2">
+          <button id="mSearchBtn" type="button" aria-label="Search news" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+          <button id="mMenuBtn" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Strip -->
+      <nav aria-label="Mobile Categories" class="px-gutter-md py-2 border-t border-light-outline-variant flex items-center gap-3 overflow-x-auto bg-light-surface-container-low">
+        <a href="#top" class="shrink-0 font-label text-label-sm text-light-secondary border-b-2 border-light-secondary pb-0.5">Home</a>
+        <a href="#latest" class="shrink-0 font-label text-label-sm text-light-on-surface">Latest</a>
+        <a href="#latest" class="shrink-0 font-label text-label-sm text-light-on-surface">National</a>
+        <a href="#latest" class="shrink-0 font-label text-label-sm text-light-on-surface">Maharashtra</a>
+        <a href="#latest" class="shrink-0 font-label text-label-sm text-light-on-surface">Politics</a>
+        <a href="#video" class="shrink-0 font-label text-label-sm text-light-on-surface">Videos</a>
+      </nav>
+    </header>
+
+    <!-- Prominent Mobile Breaking News Banner -->
+    <div class="bg-light-primary text-light-on-primary px-gutter-md py-2.5 flex items-center gap-2.5">
+      <span data-component-id="badge-breaking" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-light-on-secondary" aria-hidden="true"></span>
+        <span>Live</span>
+      </span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary truncate">
+        Maharashtra clears ₹42,000 Cr Konkan Coastal Rail Link
+      </p>
+    </div>
+
+    <main id="top" class="flex-1 flex flex-col gap-6 pb-8">
+
+      <!-- Mobile Hero Story -->
+      <section class="px-gutter-md pt-4 flex flex-col gap-4">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaf4QR-t3dv32MGLqGxt68tXUg9kwXLA4Eo703gEYL4WB_4LHtgGTS--kDNK0ynnm_bfdaej8rDYTrOh51tnZCd1uz6BDBw8bJNcm8KnsZxODdZo2Pg8pYVIPpuDeqC-HblxpIH7aDPOY81gBzZQmVGd9Yd79RYXipsOnEpe2p7kB8ORXuJtbg6_A5n550rBNj-mIERRsuhl5kMIoj4Tljqw9Mb-kA7E55thk4Csg5pLa-" alt="Mumbai coastal expressway corridor" class="aspect-video w-full object-cover" data-stitch-original-src="cb74d5f5e089ea5f===../../images/hero_main.jpg">
+          <div class="p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">Maharashtra</span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant tabular-nums">08 DEC 2026</span>
+            </div>
+            <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">
+              Maharashtra clears ₹42,000 crore coastal rail corridor
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Phase-one tenders open in January, cutting Konkan travel time by nearly three hours.
+            </p>
+          </div>
+        </article>
+
+        <!-- Compact Mobile Story Stack -->
+        <div class="flex flex-col gap-3">
+          <a href="#article" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex gap-3 items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiIKRzjjZO1HJU96wRP7i-QVbCt5MB0M90SfWyy1IdNP-KVeyaRjYaPrWlKSGEVISe1EbsPG6AbHAJlGorQI_i6JEYIsV3g6JYHnw7_019qFSWhB4eZ3sGd3J_um0ONXKO-ybaS3Csyaro9kCgYFUxGgDvPZeRxtBKswAVRDWpmZ7BXX47eRTby0ive5oao63fWJY5LvHQGmVZgxPplYdvNOVp_TAkxO9n37RoirKGsjCb3A" alt="Legislative assembly" class="w-20 h-20 rounded object-cover shrink-0" data-stitch-original-src="1f5ff0e105b2ffc5===../../images/hero_side_1.jpg">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">Politics • 35m ago</span>
+              <h2 data-design-text-token="devanagari-headline" class="font-devanagari text-title-md text-light-on-surface text-balance">
+                शीतकालीन सत्र: किसानों के राहत पैकेज पर सर्वदलीय सहमति
+              </h2>
+            </div>
+          </a>
+
+          <a href="#article" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex gap-3 items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCisP0n35LsRh1i7-HrIzJ4WOvW1150gZW_2KX5bd8HF7MjFgA5SvZb9stp0rr2TMMIcBz4PZCvIsgwVMMp8aOqkkouPVWB87b2vRsTmR6Ndc83T_FPR9GHrwUBcJD8XypPm_Z3s1VmmYwqJfqRfygkDCu3g_OI5KbLEFYXx5nZynRtlZM_fdA7DIDBT9mHqNZuV_f4aIlaVA2dy6pZBfCkcx26LrhG_T0n3eRYHFUWIwJwKFE" alt="Semiconductor lab" class="w-20 h-20 rounded object-cover shrink-0" data-stitch-original-src="858bf4f110eabb04===../../images/hero_side_2.jpg">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">Technology • 1h ago</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">
+                Pune semiconductor hub signs ₹6,800 Cr R&amp;D pact with IIT Bombay
+              </h2>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Mobile Latest News -->
+      <section id="latest" class="px-gutter-md flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Latest News</h2>
+          <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">10M AGO</span>
+        </div>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">Local News</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">
+            Pune Metro Phase-2 feeder buses launch across 14 IT corridor stations
+          </h3>
+          <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">By Ananya Deshmukh • 3 min read</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">Business</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">
+            RBI holds repo rate steady as manufacturing output hits 14-month high
+          </h3>
+          <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">By Siddharth Nair • 4 min read</span>
+        </article>
+      </section>
+
+      <!-- Mobile Video News -->
+      <section id="video" class="bg-light-primary text-light-on-primary px-gutter-md py-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Video News</h2>
+        </div>
+        <div class="bg-light-primary-container rounded-md overflow-hidden">
+          <div class="relative aspect-video w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAkRj9grEwNuNxPxc_GDA7Su0r1Kzbk6ahdaHcfVAVaWCzQRI75q1-uXvffvDvHXPNaWBiG8CLKI_lqTnWywHhLxpsOD_nZ_hIRgi6bYLejPtu44J7n_kVAhs0iSY8wFVpoLd3DgBCdvPJjGZ6yi0tULLauLK23UGKexGr9J_EK7nkV4hFcX9nzoMb26JWkUvp1z7YBkhQxKYl-tfr9dRvudWlCQJ75IGWTm_78QzcH4AVT0BRoQ" alt="News studio bulletin" class="w-full h-full object-cover" data-stitch-original-src="309b20442562b89c===../../images/video_thumb_1.jpg">
+            <button type="button" aria-label="Play video" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="inline-flex items-center w-fit px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">Prime Bulletin • 08:42</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary text-balance">
+              Ground Report: How Maharashtra&#39;s coastal rail link reshapes Konkan trade
+            </h3>
+          </div>
+        </div>
+
+        <!-- Mobile 9:16 Reels Strip -->
+        <div class="flex items-center justify-between pt-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">News Reels (60s)</span>
+          <a href="../video-reels-mobile/VideoReelsMobile.html" class="font-label text-label-sm text-light-on-primary-container underline">Watch Reels →</a>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <a href="../video-reels-mobile/VideoReelsMobile.html" class="relative aspect-[9/16] rounded overflow-hidden bg-light-primary-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvmN3LhupZwhc4i7R0eekLO0lDiqAZciNOS4o-JQH-b0sDcNiqxJewI3wn59j6e7pKordtueQ6gBkmGQWXjJChloEelBfMXXoQUsjPNT83yxuV3LJp6gU2VGbLN7NmmT1esZKlO4PFgk52zPGftUF12BH5pQoGfFkSkce1Zs605-OB9jL4hgYYgGiYM_aj_hDAiSxxJr1IP6aJ3aYv97ro6GLx2xiVnNFIzoDQdXWUFrgd9TAljSz3ZD0" alt="Konkan rail reel" class="w-full h-full object-cover" data-stitch-original-src="b4ce999ada060d7d===../../images/reel_konkan_rail.jpg">
+            <span class="material-symbols-outlined text-[20px] text-light-on-primary absolute inset-0 m-auto w-8 h-8 rounded-full bg-light-secondary flex items-center justify-center" aria-hidden="true">play_arrow</span>
+          </a>
+          <a href="../video-reels-mobile/VideoReelsMobile.html" class="relative aspect-[9/16] rounded overflow-hidden bg-light-primary-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnHSlQJimZpndWvAlWOEXwQOTud2sNZriSdNPGgNkcEb1XtucngIPNUAAxAFrPEYAFvA_tynuum3KGhdAt8Hvz9BubEx-P1Es7yL2FMxgARZhFzOrVA9Ym2LeVljcUrTQFjXp7D2EIz3LZIaMMFk7A7YF9J0WQzkaKeSrGdajvMnCsf5cMEf1ehTGQgm7EDU6tiLA8ICK9jQFKPWoK36AaFyo5XTNvuNg85kYAkmPN-OVuhzgEg7JWgxy3" alt="Mumbai metro reel" class="w-full h-full object-cover" data-stitch-original-src="6beac4cda0085ef7===../../images/reel_mumbai_metro.jpg">
+            <span class="material-symbols-outlined text-[20px] text-light-on-primary absolute inset-0 m-auto w-8 h-8 rounded-full bg-light-secondary flex items-center justify-center" aria-hidden="true">play_arrow</span>
+          </a>
+          <a href="../video-reels-mobile/VideoReelsMobile.html" class="relative aspect-[9/16] rounded overflow-hidden bg-light-primary-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkjWF2WDMXvA_6HcdjA_XybHv4kaoSCi5fw7Rgdc0b-794d8GVmL24IeaMNPz-tEJqxV5ReXh4wkqJv6SV0Xb61NhSSF8q2dhoyx4nzz2LnJPIYbJ6Q38jomoqJHyuH1VL5Hku37PtlJcUNPZREG90lj-MYR0mpkyT18BlcwC2fdkyS2f1WwDvq6BEnCJxjdUA65L5-P7bGm-WcoCjNxC_ZNb09BHvytnMKcAiJCzioDLPQ6dJevzF1fqvNm0EwA" alt="Budget explainer reel" class="w-full h-full object-cover" data-stitch-original-src="2ca3a793613018eb===../../images/reel_budget_explainer.jpg">
+            <span class="material-symbols-outlined text-[20px] text-light-on-primary absolute inset-0 m-auto w-8 h-8 rounded-full bg-light-secondary flex items-center justify-center" aria-hidden="true">play_arrow</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-6 flex flex-col gap-4">
+      <span class="font-headline text-headline-sm text-light-on-surface">
+        SHABD<span class="text-light-secondary">astambh</span> News
+      </span>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href="#about" class="font-body text-body-md text-light-on-surface-variant">About Us</a>
+        <a href="#contact" class="font-body text-body-md text-light-on-surface-variant">Contact</a>
+        <a href="#privacy" class="font-body text-body-md text-light-on-surface-variant">Privacy</a>
+        <a href="#editorial" class="font-body text-body-md text-light-on-surface-variant">Editorial Policy</a>
+      </div>
+      <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">
+        © 2026 SHABDastambh News
+      </span>
+    </footer>
+
+  </div>
+
+
+</body></html>

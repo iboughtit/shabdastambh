@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHABDastambh News — Video Reels Player</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b63dc266bad5c6a5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'breaking-red': '#B91C1C',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#858387',
+        'light-secondary': '#B6191A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9352F',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B16',
+        'light-on-tertiary-container': '#88837C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#1A1C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#DADADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F4',
+        'light-surface-container': '#EEEEEF',
+        'light-surface-container-high': '#E8E8E9',
+        'light-surface-container-highest': '#E2E2E3',
+        'light-on-surface': '#1A1C1D',
+        'light-surface-variant': '#E4E1E7',
+        'light-on-surface-variant': '#47464B',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#C8C5CB',
+        'light-inverse-surface': '#2F3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#C8C5CA',
+        'dark-primary': '#C8C5CA',
+        'dark-on-primary': '#303033',
+        'dark-primary-container': '#18181B',
+        'dark-on-primary-container': '#828184',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#A0010D',
+        'dark-on-secondary-container': '#FFA99F',
+        'dark-tertiary': '#CBC6BD',
+        'dark-on-tertiary': '#33302A',
+        'dark-tertiary-container': '#1A1813',
+        'dark-on-tertiary-container': '#85817A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121415',
+        'dark-on-background': '#E2E2E3',
+        'dark-surface': '#121415',
+        'dark-surface-dim': '#121415',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0E0F',
+        'dark-surface-container-low': '#1A1C1D',
+        'dark-surface-container': '#1E2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E2E2E3',
+        'dark-surface-variant': '#47464B',
+        'dark-on-surface-variant': '#C8C5CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#47464B',
+        'dark-inverse-surface': '#E2E2E3',
+        'dark-inverse-on-surface': '#2F3132',
+        'dark-inverse-primary': '#5F5E61',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-headline': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'devanagari-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-meta': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .font-devanagari { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-primary text-light-on-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Header Shell (verbatim from PublicHomepage, Videos active) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest text-light-on-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-4 flex items-center justify-between gap-6">
+        <a href="../public-homepage/PublicHomepage.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded-sm bg-light-secondary flex items-center justify-center text-light-on-secondary font-headline text-headline-sm">
+            श
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface tracking-tight leading-none">
+              SHABD<span class="text-light-secondary">astambh</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-widest mt-0.5">
+              News • <span class="font-devanagari">शब्दस्तंभ</span>
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-5 flex-wrap">
+          <a href="../public-homepage/PublicHomepage.html" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#latest-news" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Latest News</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">National</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Politics</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Maharashtra</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Local</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Business</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Entertainment</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Sports</span>
+          </a>
+          <a href="../public-homepage/PublicHomepage.html#categories" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Tech</span>
+          </a>
+          <a href="#reel-stage" class="font-label text-label-lg text-light-secondary border-b-2 border-light-secondary pb-1">
+            <span data-design-text-token="label-lg">Videos</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../public-homepage/PublicHomepage.html" aria-label="Back to Homepage" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Reel Player Workspace -->
+    <main id="reel-stage" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left/Center: Reel Stage + Vertical Action Rail (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col items-center gap-4">
+        <!-- Category Filter Strip -->
+        <div class="w-full flex items-center justify-between gap-2 pb-2 border-b border-light-primary-container">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-on-secondary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">News Reels</span>
+            </span>
+            <button type="button" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-sm">All</button>
+            <button type="button" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary-container border border-light-primary-container font-label text-label-sm hover:text-light-on-primary">Maharashtra</button>
+            <button type="button" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary-container border border-light-primary-container font-label text-label-sm hover:text-light-on-primary">Business</button>
+          </div>
+          <span id="reelCounter" data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-primary-container tabular-nums">1 / 3</span>
+        </div>
+
+        <!-- 9:16 Reel Frame + Side Controls -->
+        <div class="flex items-end justify-center gap-4 w-full">
+          <!-- Vertical 9:16 Player -->
+          <div class="relative w-full max-w-[360px] aspect-[9/16] rounded-md overflow-hidden bg-light-primary-container border border-light-primary-container flex flex-col justify-between">
+            <img id="reelPoster" src="https://lh3.googleusercontent.com/aida/ALJJyrBvmN3LhupZwhc4i7R0eekLO0lDiqAZciNOS4o-JQH-b0sDcNiqxJewI3wn59j6e7pKordtueQ6gBkmGQWXjJChloEelBfMXXoQUsjPNT83yxuV3LJp6gU2VGbLN7NmmT1esZKlO4PFgk52zPGftUF12BH5pQoGfFkSkce1Zs605-OB9jL4hgYYgGiYM_aj_hDAiSxxJr1IP6aJ3aYv97ro6GLx2xiVnNFIzoDQdXWUFrgd9TAljSz3ZD0" alt="Konkan coastal rail reel" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="b4ce999ada060d7d===../../images/reel_konkan_rail.jpg">
+
+            <!-- Top Progress & Mute Controls -->
+            <div class="relative z-10 p-3 flex flex-col gap-2.5 bg-light-primary/80">
+              <div class="grid grid-cols-3 gap-1">
+                <span class="h-1 rounded-full bg-light-secondary"></span>
+                <span class="h-1 rounded-full bg-light-on-primary-container"></span>
+                <span class="h-1 rounded-full bg-light-on-primary-container"></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="reelCategory" data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">Maharashtra</span>
+                <button id="muteBtn" type="button" aria-label="Toggle audio" class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center">
+                  <span id="muteIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Play/Pause Button -->
+            <button id="reelPlayBtn" type="button" aria-label="Play or pause reel" class="relative z-10 m-auto w-14 h-14 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span id="reelPlayIcon" class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+
+            <!-- Bottom Editorial Caption Bar -->
+            <div class="relative z-10 p-4 bg-light-primary/95 border-t border-light-primary-container flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">@shabdhastambhnews</span>
+                <span id="reelDuration" data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-primary-container tabular-nums">0:58</span>
+              </div>
+              <h1 id="reelTitle" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary text-balance">
+                Konkan Coastal Rail: 3 hours faster from Mumbai to Ratnagiri
+              </h1>
+              <p id="reelDesc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
+                Phase-1 tenders open in January, connecting three coastal port clusters.
+              </p>
+              <a href="../public-homepage/PublicHomepage.html#hero-story" class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-primary underline mt-1">
+                <span data-design-text-token="label-sm">Read Full Report →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Vertical Reel Action Rail -->
+          <div class="flex flex-col items-center gap-4 pb-2">
+            <button id="prevReelBtn" type="button" aria-label="Previous reel" class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center hover:bg-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">keyboard_arrow_up</span>
+            </button>
+            <button id="nextReelBtn" type="button" aria-label="Next reel" class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center hover:bg-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <div class="h-px w-6 bg-light-primary-container" aria-hidden="true"></div>
+            <button id="likeBtn" type="button" aria-label="Like reel" class="flex flex-col items-center gap-1 text-light-on-primary hover:text-light-secondary transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+              </span>
+              <span id="likeCount" data-design-text-token="mono-meta" class="font-mono text-mono-meta tabular-nums">1.4K</span>
+            </button>
+            <button type="button" aria-label="Save reel" class="flex flex-col items-center gap-1 text-light-on-primary">
+              <span class="w-10 h-10 rounded-full bg-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+              </span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta">Save</span>
+            </button>
+            <button type="button" aria-label="Share reel" class="flex flex-col items-center gap-1 text-light-on-primary">
+              <span class="w-10 h-10 rounded-full bg-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta">Share</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Up Next Queue & Related Story (5 cols) -->
+      <aside class="lg:col-span-5 flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-light-primary-container pb-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Up Next in Reels</h2>
+          <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-primary-container">AUTOPLAY ON</span>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <button type="button" data-idx="0" class="reel-queue-item text-left bg-light-primary-container border border-light-secondary rounded-md p-3 flex items-center gap-4 hover:bg-light-on-surface transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvmN3LhupZwhc4i7R0eekLO0lDiqAZciNOS4o-JQH-b0sDcNiqxJewI3wn59j6e7pKordtueQ6gBkmGQWXjJChloEelBfMXXoQUsjPNT83yxuV3LJp6gU2VGbLN7NmmT1esZKlO4PFgk52zPGftUF12BH5pQoGfFkSkce1Zs605-OB9jL4hgYYgGiYM_aj_hDAiSxxJr1IP6aJ3aYv97ro6GLx2xiVnNFIzoDQdXWUFrgd9TAljSz3ZD0" alt="Konkan rail thumbnail" class="w-16 aspect-[9/16] rounded object-cover shrink-0" data-stitch-original-src="b4ce999ada060d7d===../../images/reel_konkan_rail.jpg">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="inline-flex items-center w-fit px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">Maharashtra • 0:58</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary text-balance">
+                Konkan Coastal Rail: 3 hours faster from Mumbai to Ratnagiri
+              </p>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-primary-container">By Rajesh Kulkarni</span>
+            </div>
+          </button>
+
+          <button type="button" data-idx="1" class="reel-queue-item text-left bg-light-primary-container border border-light-primary-container rounded-md p-3 flex items-center gap-4 hover:bg-light-on-surface transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnHSlQJimZpndWvAlWOEXwQOTud2sNZriSdNPGgNkcEb1XtucngIPNUAAxAFrPEYAFvA_tynuum3KGhdAt8Hvz9BubEx-P1Es7yL2FMxgARZhFzOrVA9Ym2LeVljcUrTQFjXp7D2EIz3LZIaMMFk7A7YF9J0WQzkaKeSrGdajvMnCsf5cMEf1ehTGQgm7EDU6tiLA8ICK9jQFKPWoK36AaFyo5XTNvuNg85kYAkmPN-OVuhzgEg7JWgxy3" alt="Mumbai metro thumbnail" class="w-16 aspect-[9/16] rounded object-cover shrink-0" data-stitch-original-src="6beac4cda0085ef7===../../images/reel_mumbai_metro.jpg">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="inline-flex items-center w-fit px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">Local News • 0:45</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary text-balance">
+                मुंबई मेट्रो एक्वा लाइन: पहले दिन यात्रियों का अनुभव और फीडबैक
+              </p>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-primary-container">By Priya Sawant</span>
+            </div>
+          </button>
+
+          <button type="button" data-idx="2" class="reel-queue-item text-left bg-light-primary-container border border-light-primary-container rounded-md p-3 flex items-center gap-4 hover:bg-light-on-surface transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkjWF2WDMXvA_6HcdjA_XybHv4kaoSCi5fw7Rgdc0b-794d8GVmL24IeaMNPz-tEJqxV5ReXh4wkqJv6SV0Xb61NhSSF8q2dhoyx4nzz2LnJPIYbJ6Q38jomoqJHyuH1VL5Hku37PtlJcUNPZREG90lj-MYR0mpkyT18BlcwC2fdkyS2f1WwDvq6BEnCJxjdUA65L5-P7bGm-WcoCjNxC_ZNb09BHvytnMKcAiJCzioDLPQ6dJevzF1fqvNm0EwA" alt="RBI explainer thumbnail" class="w-16 aspect-[9/16] rounded object-cover shrink-0" data-stitch-original-src="2ca3a793613018eb===../../images/reel_budget_explainer.jpg">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="inline-flex items-center w-fit px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">Business • 0:52</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary text-balance">
+                RBI Repo Rate Hold: What it means for home EMIs in 50 seconds
+              </p>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-primary-container">By Ananya Deshmukh</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Follow on Instagram Card -->
+        <div class="bg-light-primary-container rounded-md p-5 flex flex-col gap-3 border border-light-primary-container">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container uppercase tracking-wider">Instagram Reels</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">
+            Watch daily 60-second ground reports on <span class="font-label">@shabdhastambhnews</span>.
+          </p>
+          <a href="https://www.instagram.com/shabdhastambhnews/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change w-fit">
+            <span data-design-text-token="label-lg">Follow on Instagram</span>
+          </a>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="b4ce999ada060d7d===../../images/reel_konkan_rail.jpg|||6beac4cda0085ef7===../../images/reel_mumbai_metro.jpg|||2ca3a793613018eb===../../images/reel_budget_explainer.jpg">
+    (function () {
+      const reels = [
+        {
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBvmN3LhupZwhc4i7R0eekLO0lDiqAZciNOS4o-JQH-b0sDcNiqxJewI3wn59j6e7pKordtueQ6gBkmGQWXjJChloEelBfMXXoQUsjPNT83yxuV3LJp6gU2VGbLN7NmmT1esZKlO4PFgk52zPGftUF12BH5pQoGfFkSkce1Zs605-OB9jL4hgYYgGiYM_aj_hDAiSxxJr1IP6aJ3aYv97ro6GLx2xiVnNFIzoDQdXWUFrgd9TAljSz3ZD0',
+          category: 'Maharashtra',
+          duration: '0:58',
+          title: 'Konkan Coastal Rail: 3 hours faster from Mumbai to Ratnagiri',
+          desc: 'Phase-1 tenders open in January, connecting three coastal port clusters.',
+          likes: '1.4K'
+        },
+        {
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAnHSlQJimZpndWvAlWOEXwQOTud2sNZriSdNPGgNkcEb1XtucngIPNUAAxAFrPEYAFvA_tynuum3KGhdAt8Hvz9BubEx-P1Es7yL2FMxgARZhFzOrVA9Ym2LeVljcUrTQFjXp7D2EIz3LZIaMMFk7A7YF9J0WQzkaKeSrGdajvMnCsf5cMEf1ehTGQgm7EDU6tiLA8ICK9jQFKPWoK36AaFyo5XTNvuNg85kYAkmPN-OVuhzgEg7JWgxy3',
+          category: 'Local News',
+          duration: '0:45',
+          title: 'मुंबई मेट्रो एक्वा लाइन: पहले दिन यात्रियों का अनुभव और फीडबैक',
+          desc: 'Commuters share feedback on feeder shuttles and unified smart card ticketing.',
+          likes: '2.1K'
+        },
+        {
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBkjWF2WDMXvA_6HcdjA_XybHv4kaoSCi5fw7Rgdc0b-794d8GVmL24IeaMNPz-tEJqxV5ReXh4wkqJv6SV0Xb61NhSSF8q2dhoyx4nzz2LnJPIYbJ6Q38jomoqJHyuH1VL5Hku37PtlJcUNPZREG90lj-MYR0mpkyT18BlcwC2fdkyS2f1WwDvq6BEnCJxjdUA65L5-P7bGm-WcoCjNxC_ZNb09BHvytnMKcAiJCzioDLPQ6dJevzF1fqvNm0EwA',
+          category: 'Business',
+          duration: '0:52',
+          title: 'RBI Repo Rate Hold: What it means for home EMIs in 50 seconds',
+          desc: 'Our business desk breaks down borrowing rates and manufacturing growth.',
+          likes: '980'
+        }
+      ];
+
+      let current = 0;
+      const posterEl = document.getElementById('reelPoster');
+      const catEl = document.getElementById('reelCategory');
+      const durEl = document.getElementById('reelDuration');
+      const titleEl = document.getElementById('reelTitle');
+      const descEl = document.getElementById('reelDesc');
+      const likesEl = document.getElementById('likeCount');
+      const counterEl = document.getElementById('reelCounter');
+      const queueItems = document.querySelectorAll('.reel-queue-item');
+
+      function renderReel(idx) {
+        current = (idx + reels.length) % reels.length;
+        const r = reels[current];
+        if (posterEl) posterEl.src = r.poster;
+        if (catEl) catEl.textContent = r.category;
+        if (durEl) durEl.textContent = r.duration;
+        if (titleEl) titleEl.textContent = r.title;
+        if (descEl) descEl.textContent = r.desc;
+        if (likesEl) likesEl.textContent = r.likes;
+        if (counterEl) counterEl.textContent = (current + 1) + ' / ' + reels.length;
+        queueItems.forEach((el, i) => {
+          el.classList.toggle('border-light-secondary', i === current);
+          el.classList.toggle('border-light-primary-container', i !== current);
+        });
+      }
+
+      document.getElementById('prevReelBtn')?.addEventListener('click', () => renderReel(current - 1));
+      document.getElementById('nextReelBtn')?.addEventListener('click', () => renderReel(current + 1));
+      queueItems.forEach((btn) => {
+        btn.addEventListener('click', () => renderReel(Number(btn.getAttribute('data-idx'))));
+      });
+
+      let playing = false;
+      const playIcon = document.getElementById('reelPlayIcon');
+      document.getElementById('reelPlayBtn')?.addEventListener('click', () => {
+        playing = !playing;
+        if (playIcon) playIcon.textContent = playing ? 'pause' : 'play_arrow';
+      });
+
+      let muted = false;
+      const muteIcon = document.getElementById('muteIcon');
+      document.getElementById('muteBtn')?.addEventListener('click', () => {
+        muted = !muted;
+        if (muteIcon) muteIcon.textContent = muted ? 'volume_off' : 'volume_up';
+      });
+    })();
+  </script>
+
+
+</body></html>

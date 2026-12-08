@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "A bilingual English or Hindi news article published on SHABDastambh News.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "description": "Article headline in English or Devanagari Hindi."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Short summary deck displayed on news cards."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 12000,
+          "description": "Full editorial story text."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "National",
+            "Politics",
+            "Maharashtra",
+            "Local News",
+            "Business",
+            "Entertainment",
+            "Sports",
+            "Technology"
+          ]
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "Hero Lead",
+            "Hero Side",
+            "Top Stories",
+            "Trending",
+            "Latest",
+            "Beat"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Published", "Scheduled", "Draft"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "publishedLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "excerpt",
+        "body",
+        "category",
+        "author",
+        "placement",
+        "status",
+        "language",
+        "imageUrl",
+        "readTime",
+        "publishedLabel",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "A 9:16 vertical news reel or 16:9 studio video bulletin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Maharashtra",
+            "National",
+            "Politics",
+            "Business",
+            "Local News",
+            "Entertainment",
+            "Sports",
+            "Technology",
+            "Prime Bulletin",
+            "Field Dispatch",
+            "Explainer",
+            "Culture"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": ["9:16 Vertical Reel", "16:9 Studio Bulletin", "YouTube Embed"]
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "reporter": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Published", "Draft"]
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "linkedArticleId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "category",
+        "format",
+        "duration",
+        "posterUrl",
+        "reporter",
+        "language",
+        "status",
+        "likesCount",
+        "linkedArticleId",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReelLike": {
+      "title": "ReelLike",
+      "description": "User like record on a specific video reel.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "BreakingAlert": {
+      "title": "BreakingAlert",
+      "description": "Live ticker breaking news headline.",
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "linkedArticleId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "headline",
+        "language",
+        "active",
+        "linkedArticleId",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Private email subscription record for the 7 AM Morning Briefing.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "userId", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted newsroom administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Editor"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global publication settings managed by newsroom admins.",
+      "type": "object",
+      "properties": {
+        "publicationName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "deskEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "autoplayReels": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "publicationName",
+        "tagline",
+        "deskEmail",
+        "instagramHandle",
+        "autoplayReels",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Published, scheduled, and draft news articles."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "9:16 vertical news reels and 16:9 studio bulletins."
+    },
+    "/reels/{reelId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/ReelLike" },
+      "description": "Per-user reel likes synced atomically with parent likesCount."
+    },
+    "/breaking_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/BreakingAlert" },
+      "description": "Active and archived breaking news ticker alerts."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "PII-isolated newsletter subscriptions keyed by user UID."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted newsroom RBAC admin roster."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global publication settings document."
+    }
+  }
+}

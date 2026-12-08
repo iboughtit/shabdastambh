@@ -1,0 +1,355 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'khansohail23671@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints (Synchronized with firebase-blueprint.json) ---
+    function isValidArticleCategory(cat) {
+      return cat in ['National', 'Politics', 'Maharashtra', 'Local News', 'Business', 'Entertainment', 'Sports', 'Technology'];
+    }
+
+    function isValidPlacement(p) {
+      return p in ['Hero Lead', 'Hero Side', 'Top Stories', 'Trending', 'Latest', 'Beat'];
+    }
+
+    function isValidArticleStatus(s) {
+      return s in ['Published', 'Scheduled', 'Draft'];
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['en', 'hi'];
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll([
+          'title', 'excerpt', 'body', 'category', 'author', 'placement',
+          'status', 'language', 'imageUrl', 'readTime', 'publishedLabel',
+          'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'excerpt', 'body', 'category', 'author', 'placement',
+          'status', 'language', 'imageUrl', 'readTime', 'publishedLabel',
+          'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 5 && data.title.size() <= 240
+        && data.excerpt is string && data.excerpt.size() <= 600
+        && data.body is string && data.body.size() >= 10 && data.body.size() <= 12000
+        && data.category is string && isValidArticleCategory(data.category)
+        && data.author is string && data.author.size() >= 2 && data.author.size() <= 100
+        && data.placement is string && isValidPlacement(data.placement)
+        && data.status is string && isValidArticleStatus(data.status)
+        && data.language is string && isValidLanguage(data.language)
+        && data.imageUrl is string && data.imageUrl.size() <= 1000
+        && data.readTime is string && data.readTime.size() <= 40
+        && data.publishedLabel is string && data.publishedLabel.size() <= 60
+        && data.authorId is string && isValidId(data.authorId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReelCategory(cat) {
+      return cat in [
+        'Maharashtra', 'National', 'Politics', 'Business', 'Local News',
+        'Entertainment', 'Sports', 'Technology', 'Prime Bulletin',
+        'Field Dispatch', 'Explainer', 'Culture'
+      ];
+    }
+
+    function isValidReelFormat(fmt) {
+      return fmt in ['9:16 Vertical Reel', '16:9 Studio Bulletin', 'YouTube Embed'];
+    }
+
+    function isValidReel(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'category', 'format', 'duration',
+          'posterUrl', 'reporter', 'language', 'status', 'likesCount',
+          'linkedArticleId', 'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'description', 'category', 'format', 'duration',
+          'posterUrl', 'reporter', 'language', 'status', 'likesCount',
+          'linkedArticleId', 'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 5 && data.title.size() <= 240
+        && data.description is string && data.description.size() <= 500
+        && data.category is string && isValidReelCategory(data.category)
+        && data.format is string && isValidReelFormat(data.format)
+        && data.duration is string && data.duration.size() >= 1 && data.duration.size() <= 20
+        && data.posterUrl is string && data.posterUrl.size() <= 1000
+        && data.reporter is string && data.reporter.size() >= 2 && data.reporter.size() <= 100
+        && data.language is string && isValidLanguage(data.language)
+        && data.status is string && data.status in ['Published', 'Draft']
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 10000000
+        && data.linkedArticleId is string && data.linkedArticleId.size() <= 128 && data.linkedArticleId.matches('^[a-zA-Z0-9_\\-]*$')
+        && data.authorId is string && isValidId(data.authorId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReelLike(data, uid) {
+      return data.keys().hasAll(['userId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'createdAt'])
+        && data.userId is string && isValidId(data.userId) && data.userId == uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBreakingAlert(data) {
+      return data.keys().hasAll([
+          'headline', 'language', 'active', 'linkedArticleId',
+          'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'headline', 'language', 'active', 'linkedArticleId',
+          'authorId', 'createdAt', 'updatedAt'
+        ])
+        && data.headline is string && data.headline.size() >= 5 && data.headline.size() <= 240
+        && data.language is string && isValidLanguage(data.language)
+        && data.active is bool
+        && data.linkedArticleId is string && data.linkedArticleId.size() <= 128 && data.linkedArticleId.matches('^[a-zA-Z0-9_\\-]*$')
+        && data.authorId is string && isValidId(data.authorId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubscriber(data, uid) {
+      return data.keys().hasAll(['email', 'userId', 'createdAt'])
+        && data.keys().hasOnly(['email', 'userId', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 200
+        && data.userId is string && isValidId(data.userId) && data.userId == uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 200
+        && data.role is string && data.role in ['Super Admin', 'Editor']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'publicationName', 'tagline', 'deskEmail', 'instagramHandle',
+          'autoplayReels', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'publicationName', 'tagline', 'deskEmail', 'instagramHandle',
+          'autoplayReels', 'updatedAt'
+        ])
+        && data.publicationName is string && data.publicationName.size() >= 2 && data.publicationName.size() <= 100
+        && data.tagline is string && data.tagline.size() <= 200
+        && data.deskEmail is string && data.deskEmail.size() >= 5 && data.deskEmail.size() <= 120
+        && data.instagramHandle is string && data.instagramHandle.size() <= 80
+        && data.autoplayReels is bool
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. News Articles
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().status == 'Published' || isAdmin());
+      allow list: if existing().status == 'Published' || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'excerpt', 'body', 'category', 'author', 'placement',
+          'status', 'language', 'imageUrl', 'readTime', 'publishedLabel', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(articleId) && isAdmin();
+    }
+
+    // 2. Video News & 9:16 Reels
+    match /reels/{reelId} {
+      allow get: if isValidId(reelId) && (existing().status == 'Published' || isAdmin());
+      allow list: if existing().status == 'Published' || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(reelId)
+        && isValidReel(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(reelId)
+        && isValidReel(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Admin full editorial edit
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'category', 'format', 'duration',
+              'posterUrl', 'reporter', 'language', 'status', 'likesCount',
+              'linkedArticleId', 'updatedAt'
+            ])
+          )
+          ||
+          // Action 2: Authenticated user atomic like (+1)
+          (
+            existing().status == 'Published'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && incoming().likesCount == existing().likesCount + 1
+            && !exists(/databases/$(database)/documents/reels/$(reelId)/likes/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/reels/$(reelId)/likes/$(request.auth.uid))
+          )
+          ||
+          // Action 3: Authenticated user atomic unlike (-1)
+          (
+            existing().status == 'Published'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && incoming().likesCount == existing().likesCount - 1
+            && exists(/databases/$(database)/documents/reels/$(reelId)/likes/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/reels/$(reelId)/likes/$(request.auth.uid))
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(reelId) && isAdmin();
+
+      // Subcollection: Per-user Reel Likes (Master Gate enforced via parent get())
+      match /likes/{userId} {
+        allow get: if isSignedIn() && isValidId(reelId) && isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(reelId)
+          && isValidId(userId)
+          && isOwner(userId)
+          && isValidReelLike(incoming(), userId)
+          && incoming().createdAt == request.time
+          && get(/databases/$(database)/documents/reels/$(reelId)).data.status == 'Published';
+        allow update: if false;
+        allow delete: if isVerifiedUser()
+          && isValidId(reelId)
+          && isValidId(userId)
+          && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // 3. Breaking News Ticker Alerts
+    match /breaking_alerts/{alertId} {
+      allow get: if isValidId(alertId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(alertId)
+        && isValidBreakingAlert(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(alertId)
+        && isValidBreakingAlert(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'headline', 'language', 'active', 'linkedArticleId', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(alertId) && isAdmin();
+    }
+
+    // 4. Newsletter Subscribers (PII Isolated)
+    match /newsletter_subscribers/{subscriberId} {
+      allow get: if isSignedIn() && isValidId(subscriberId) && (isOwner(subscriberId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(subscriberId)
+        && isOwner(subscriberId)
+        && isValidSubscriber(incoming(), subscriberId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(subscriberId) && (isOwner(subscriberId) || isAdmin());
+    }
+
+    // 5. Newsroom Admin Roster (RBAC)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(adminId)
+        && isValidAdminRole(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(adminId)
+        && isValidAdminRole(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role'])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(adminId) && isAdmin();
+    }
+
+    // 6. Global Publication Settings
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'global';
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(settingId)
+        && settingId == 'global'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(settingId)
+        && settingId == 'global'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'publicationName', 'tagline', 'deskEmail', 'instagramHandle', 'autoplayReels', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if false;
+    }
+  }
+}

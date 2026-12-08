@@ -1,0 +1,6 @@
+{
+  "name": "SHABDastambh News",
+  "description": "Independent bilingual English and Hindi digital journalism platform covering Maharashtra, national affairs, video reels, and newsroom CMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

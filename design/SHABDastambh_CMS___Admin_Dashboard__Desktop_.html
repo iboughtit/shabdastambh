@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHABDastambh CMS — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b63dc266bad5c6a5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'breaking-red': '#B91C1C',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#858387',
+        'light-secondary': '#B6191A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9352F',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B16',
+        'light-on-tertiary-container': '#88837C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#1A1C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#DADADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F4',
+        'light-surface-container': '#EEEEEF',
+        'light-surface-container-high': '#E8E8E9',
+        'light-surface-container-highest': '#E2E2E3',
+        'light-on-surface': '#1A1C1D',
+        'light-surface-variant': '#E4E1E7',
+        'light-on-surface-variant': '#47464B',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#C8C5CB',
+        'light-inverse-surface': '#2F3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#C8C5CA',
+        'dark-primary': '#C8C5CA',
+        'dark-on-primary': '#303033',
+        'dark-primary-container': '#18181B',
+        'dark-on-primary-container': '#828184',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#A0010D',
+        'dark-on-secondary-container': '#FFA99F',
+        'dark-tertiary': '#CBC6BD',
+        'dark-on-tertiary': '#33302A',
+        'dark-tertiary-container': '#1A1813',
+        'dark-on-tertiary-container': '#85817A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121415',
+        'dark-on-background': '#E2E2E3',
+        'dark-surface': '#121415',
+        'dark-surface-dim': '#121415',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0E0F',
+        'dark-surface-container-low': '#1A1C1D',
+        'dark-surface-container': '#1E2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E2E2E3',
+        'dark-surface-variant': '#47464B',
+        'dark-on-surface-variant': '#C8C5CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#47464B',
+        'dark-inverse-surface': '#E2E2E3',
+        'dark-inverse-on-surface': '#2F3132',
+        'dark-inverse-primary': '#5F5E61',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-headline': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'devanagari-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-meta': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .font-devanagari { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Persistent Left CMS Sidebar (240px) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex-col justify-between">
+      <div class="flex flex-col">
+        <!-- CMS Brand Header -->
+        <div class="px-5 py-4 border-b border-light-outline-variant flex items-center gap-3">
+          <div class="w-8 h-8 rounded-sm bg-light-secondary flex items-center justify-center text-light-on-secondary font-headline text-headline-sm">
+            श
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">SHABDastambh</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Admin CMS</span>
+          </div>
+        </div>
+
+        <!-- Role Indicator -->
+        <div class="px-5 py-3 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Role</span>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Super Admin</span>
+        </div>
+
+        <!-- Primary CMS Navigation -->
+        <nav aria-label="Admin Navigation" class="p-3 flex flex-col gap-1">
+          <button type="button" data-view="overview" class="cms-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </button>
+          <button type="button" data-view="videos" class="cms-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_display</span>
+              <span data-design-text-token="label-lg">Video &amp; Reels</span>
+            </span>
+            <span data-design-text-token="mono-meta" class="font-mono text-mono-meta px-1.5 py-0.5 rounded bg-light-surface-container text-light-on-surface tabular-nums">186</span>
+          </button>
+          <button type="button" data-view="articles" class="cms-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span>
+              <span data-design-text-token="label-lg">News Articles</span>
+            </span>
+            <span data-design-text-token="mono-meta" class="font-mono text-mono-meta px-1.5 py-0.5 rounded bg-light-surface-container text-light-on-surface tabular-nums">1.2K</span>
+          </button>
+          <button type="button" data-view="breaking" class="cms-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg">Breaking News</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+          </button>
+          <a href="#homepage-mgmt" class="w-full flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+            <span data-design-text-token="label-lg">Homepage Layout</span>
+          </a>
+          <a href="#categories-mgmt" class="w-full flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="#media-lib" class="w-full flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">perm_media</span>
+            <span data-design-text-token="label-lg">Media Library</span>
+          </a>
+          <a href="#settings" class="w-full flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Site Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Public Site Link & User -->
+      <div class="p-4 border-t border-light-outline-variant flex flex-col gap-3">
+        <a href="../public-homepage/PublicHomepage.html" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <span>View Public Website</span>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">AK</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Aarav Kulkarni</span>
+            <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant truncate">Editor-in-Chief</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main CMS Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Action Header -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-3.5 flex items-center justify-between gap-4">
+        <div class="relative w-full max-w-md flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search articles, reels, reporters..." aria-label="Search CMS content" class="w-full pl-10 pr-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="openUploadVideoBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">video_call</span>
+            <span data-design-text-token="label-lg">Upload Video / Reel</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New Article</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="p-gutter-lg flex flex-col gap-6">
+
+        <!-- Overview Panel (Default Active) -->
+        <section id="view-overview" class="cms-view flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Newsroom Overview</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live publishing status across SHABDastambh News web, mobile, and video reels.</p>
+            </div>
+            <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant tabular-nums">SYNCED • 08 DEC 2026</span>
+          </div>
+
+          <!-- 5 KPI Metric Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Published News</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,284</span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-success">+18 today</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Draft Articles</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">24</span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">6 in review</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Videos &amp; Reels</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">186</span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-secondary">42 Reels live</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Scheduled</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">9</span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-warning">Next: 14:00 IST</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Categories</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">8</span>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">All active</span>
+            </div>
+          </div>
+
+          <!-- Two-Column Management Area: Video & Reels Manager + Breaking News Manager -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+            <!-- Video & Reels Publishing Queue (7 cols) -->
+            <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">smart_display</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Video News &amp; 9:16 Reels</h2>
+                </div>
+                <button type="button" data-view="videos" class="cms-jump-btn font-label text-label-sm text-light-secondary hover:underline uppercase">Manage All →</button>
+              </div>
+              <div class="divide-y divide-light-outline-variant">
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvmN3LhupZwhc4i7R0eekLO0lDiqAZciNOS4o-JQH-b0sDcNiqxJewI3wn59j6e7pKordtueQ6gBkmGQWXjJChloEelBfMXXoQUsjPNT83yxuV3LJp6gU2VGbLN7NmmT1esZKlO4PFgk52zPGftUF12BH5pQoGfFkSkce1Zs605-OB9jL4hgYYgGiYM_aj_hDAiSxxJr1IP6aJ3aYv97ro6GLx2xiVnNFIzoDQdXWUFrgd9TAljSz3ZD0" alt="Konkan rail reel" class="w-10 h-14 rounded object-cover shrink-0" data-stitch-original-src="b4ce999ada060d7d===../../images/reel_konkan_rail.jpg">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Konkan Coastal Rail: 3 hours faster to Ratnagiri</span>
+                      <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">9:16 Reel • Maharashtra • 0:58</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-success font-label text-label-sm">Published</span>
+                    <button type="button" aria-label="Edit reel" class="p-1.5 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnHSlQJimZpndWvAlWOEXwQOTud2sNZriSdNPGgNkcEb1XtucngIPNUAAxAFrPEYAFvA_tynuum3KGhdAt8Hvz9BubEx-P1Es7yL2FMxgARZhFzOrVA9Ym2LeVljcUrTQFjXp7D2EIz3LZIaMMFk7A7YF9J0WQzkaKeSrGdajvMnCsf5cMEf1ehTGQgm7EDU6tiLA8ICK9jQFKPWoK36AaFyo5XTNvuNg85kYAkmPN-OVuhzgEg7JWgxy3" alt="Mumbai metro reel" class="w-10 h-14 rounded object-cover shrink-0" data-stitch-original-src="6beac4cda0085ef7===../../images/reel_mumbai_metro.jpg">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="title-md" class="font-devanagari text-title-md text-light-on-surface truncate">मुंबई मेट्रो एक्वा लाइन: पहले दिन यात्रियों का अनुभव</span>
+                      <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">9:16 Reel • Local News • 0:45</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-success font-label text-label-sm">Published</span>
+                    <button type="button" aria-label="Edit reel" class="p-1.5 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAkRj9grEwNuNxPxc_GDA7Su0r1Kzbk6ahdaHcfVAVaWCzQRI75q1-uXvffvDvHXPNaWBiG8CLKI_lqTnWywHhLxpsOD_nZ_hIRgi6bYLejPtu44J7n_kVAhs0iSY8wFVpoLd3DgBCdvPJjGZ6yi0tULLauLK23UGKexGr9J_EK7nkV4hFcX9nzoMb26JWkUvp1z7YBkhQxKYl-tfr9dRvudWlCQJ75IGWTm_78QzcH4AVT0BRoQ" alt="Studio bulletin" class="w-14 h-10 rounded object-cover shrink-0" data-stitch-original-src="309b20442562b89c===../../images/video_thumb_1.jpg">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Prime Bulletin: Coastal rail link &amp; Konkan trade</span>
+                      <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">16:9 Studio • Prime Bulletin • 08:42</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-success font-label text-label-sm">Published</span>
+                    <button type="button" aria-label="Edit video" class="p-1.5 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Breaking News Live Ticker Control (5 cols) -->
+            <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Breaking News Ticker</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">Live</span>
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-2">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    Maharashtra Cabinet approves ₹42,000 Cr Konkan Coastal Rail &amp; Expressway Link
+                  </p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Active</span>
+                </div>
+                <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-2">
+                  <p data-design-text-token="devanagari-body" class="font-devanagari text-body-md text-light-on-surface text-balance">
+                    शीतकालीन सत्र में किसानों के राहत पैकेज पर सर्वदलीय सहमति
+                  </p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Active</span>
+                </div>
+                <form id="addBreakingForm" class="flex gap-2 pt-2" onsubmit="event.preventDefault();">
+                  <input id="newBreakingInput" type="text" placeholder="Add breaking headline (EN / हिन्दी)..." class="flex-1 min-w-0 px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+                  <button type="submit" class="shrink-0 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add</button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Recent Published Articles Table -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent Articles &amp; Homepage Placement</h2>
+              <span data-design-text-token="mono-meta" class="font-mono text-mono-meta text-light-on-surface-variant">SHOWING 4 OF 1,284</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Headline</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Category</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Author</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Placement</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                    <th class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-5 py-3.5 font-title text-title-md text-light-on-surface">Maharashtra clears ₹42,000 Cr coastal rail corridor</td>
+                    <td class="px-4 py-3.5 font-label text-label-sm text-light-on-surface-variant">Maharashtra</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Rajesh Kulkarni</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-meta text-light-secondary">Hero Lead</td>
+                    <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-success font-label text-label-sm">Published</span></td>
+                    <td class="px-5 py-3.5 text-right font-label text-label-sm text-light-on-surface">Edit • Preview</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-devanagari text-title-md text-light-on-surface">शीतकालीन सत्र: किसानों के राहत पैकेज पर सर्वदलीय सहमति</td>
+                    <td class="px-4 py-3.5 font-label text-label-sm text-light-on-surface-variant">Politics</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Priya Sawant</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-meta text-light-on-surface-variant">Hero Side</td>
+                    <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-success font-label text-label-sm">Published</span></td>
+                    <td class="px-5 py-3.5 text-right font-label text-label-sm text-light-on-surface">Edit • Preview</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-title text-title-md text-light-on-surface">RBI holds repo rate steady as manufacturing hits 14-month high</td>
+                    <td class="px-4 py-3.5 font-label text-label-sm text-light-on-surface-variant">Business</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Siddharth Nair</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-meta text-light-on-surface-variant">Top Stories</td>
+                    <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-warning font-label text-label-sm">Scheduled</span></td>
+                    <td class="px-5 py-3.5 text-right font-label text-label-sm text-light-on-surface">Edit • Schedule</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-title text-title-md text-light-on-surface">Pune semiconductor hub signs ₹6,800 Cr R&amp;D pact</td>
+                    <td class="px-4 py-3.5 font-label text-label-sm text-light-on-surface-variant">Technology</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Ananya Deshmukh</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-meta text-light-on-surface-variant">Trending</td>
+                    <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Draft</span></td>
+                    <td class="px-5 py-3.5 text-right font-label text-label-sm text-light-on-surface">Edit • Publish</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Video & Reels Management View (Activated via Sidebar/Button) -->
+        <section id="view-videos" class="cms-view hidden flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Video &amp; Reels Manager</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Upload 9:16 vertical news reels, embed YouTube studio bulletins, and manage thumbnails.</p>
+            </div>
+          </div>
+
+          <!-- Upload New Video / Reel Form -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Publish New Video or Reel</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface uppercase">Title (English / हिन्दी)</span>
+                <input type="text" placeholder="e.g. Konkan Coastal Rail 60s Update" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface uppercase">Format</span>
+                <select class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface">
+                  <option>9:16 Vertical Reel</option>
+                  <option>16:9 Studio Bulletin</option>
+                  <option>YouTube Embed</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface uppercase">Category</span>
+                <select class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface">
+                  <option>Maharashtra</option>
+                  <option>National</option>
+                  <option>Politics</option>
+                  <option>Business</option>
+                  <option>Local News</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button type="button" class="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">Save Draft</button>
+              <button type="button" class="px-5 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">Publish to Reels</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const views = document.querySelectorAll('.cms-view');
+      const navBtns = document.querySelectorAll('.cms-nav-btn, .cms-jump-btn');
+      function showView(name) {
+        const targetId = 'view-' + name;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        views.forEach((v) => {
+          v.classList.add('hidden');
+          v.classList.remove('flex');
+        });
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+        document.querySelectorAll('.cms-nav-btn').forEach((b) => {
+          const active = b.getAttribute('data-view') === name;
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface', !active);
+        });
+      }
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => showView(btn.getAttribute('data-view')));
+      });
+      document.getElementById('openUploadVideoBtn')?.addEventListener('click', () => showView('videos'));
+    })();
+  </script>
+
+
+</body></html>
